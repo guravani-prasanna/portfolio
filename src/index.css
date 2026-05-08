@@ -1,8 +1,28 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@700;800&display=swap');
 
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: "Playfair Display", serif;
+    --font-body: "Inter", sans-serif;
+  }
+
+  body {
+    font-family: var(--font-body);
+    @apply bg-white text-gray-900;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-display);
+    @apply font-bold;
+  }
+}
 
 /* Accessibility: Respect user's motion preferences */
 @media (prefers-reduced-motion: reduce) {
@@ -20,28 +40,6 @@
 /* Global Styles */
 html {
   scroll-behavior: smooth;
-}
-
-body {
-  @apply font-body bg-white text-gray-900;
-}
-
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-  @apply font-display font-bold;
-}
-
-/* Utility classes for animations */
-.fade-in {
-  @apply animate-fadeIn;
-}
-
-.slide-in {
-  @apply animate-slideIn;
 }
 
 /* Smooth scrolling for parallax */
