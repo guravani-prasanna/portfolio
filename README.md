@@ -2,7 +2,7 @@
 
 > A fully responsive, animated personal portfolio website built with React + Vite.
 
-**Live URL:** _Add your Vercel/Netlify URL here after deployment_
+**Live URL:** http://localhost:5173/#projects
 
 ---
 
