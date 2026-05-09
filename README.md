@@ -6,7 +6,7 @@
 
 ---
 
-## 👤 Author
+##  Author
 
 **Guravani Prasanna Lakshmi** — Full Stack Developer specializing in Java, Python, MERN stack, and AI-powered applications.
 
@@ -15,7 +15,7 @@
 
 ---
 
-## 🗂️ Project Description
+##  Project Description
 
 A personal portfolio showcasing projects, skills, and contact information with:
 - Parallax scrolling hero background
@@ -27,7 +27,7 @@ A personal portfolio showcasing projects, skills, and contact information with:
 
 ---
 
-## 🛠️ Tech Stack
+##  Tech Stack
 
 | Category | Technology |
 |---|---|
@@ -40,7 +40,7 @@ A personal portfolio showcasing projects, skills, and contact information with:
 
 ---
 
-## 🚀 Local Setup
+##  Local Setup
 
 ### Prerequisites
 - Node.js >= 18
@@ -74,7 +74,7 @@ Output will be in the `dist/` folder, ready to deploy to Vercel or Netlify.
 
 ---
 
-## 📦 Deployment
+##  Deployment
 
 ### Vercel (Recommended)
 1. Push this repository to GitHub
@@ -88,7 +88,7 @@ Output will be in the `dist/` folder, ready to deploy to Vercel or Netlify.
 
 ---
 
-## ✅ Requirements Met
+##  Requirements Met
 
 - [x] Fully responsive (375px / 768px / 1280px)
 - [x] Hero, About, Skills, Projects, Contact sections
