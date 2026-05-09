@@ -1,121 +1,149 @@
-import { motion } from "framer-motion";
-import { useEffect, useRef, useState } from "react";
+import { motion, useInView } from "framer-motion";
+import { useRef } from "react";
+import { HiAcademicCap, HiBriefcase, HiLightBulb } from "react-icons/hi";
+import { FaGraduationCap } from "react-icons/fa";
 
-function useInView(options = {}) {
-  const [inView, setInView] = useState(false);
+const fadeUp = {
+  hidden: { opacity: 0, y: 40 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.7, ease: "easeOut" } },
+};
+
+const stagger = {
+  visible: { transition: { staggerChildren: 0.15 } },
+};
+
+const highlights = [
+  {
+    icon: <HiAcademicCap size={22} className="text-violet-400" />,
+    title: "Academic Focus",
+    desc: "Pursuing Computer Science with deep focus on Data Structures, Algorithms, and System Design.",
+  },
+  {
+    icon: <HiBriefcase size={22} className="text-cyan-400" />,
+    title: "8-Week Internship",
+    desc: "Hands-on industry experience building real-world applications in an agile team environment.",
+  },
+  {
+    icon: <HiLightBulb size={22} className="text-amber-400" />,
+    title: "AI Enthusiast",
+    desc: "Building local LLM tools, AI-powered chatbots, and exploring the future of applied AI.",
+  },
+  {
+    icon: <FaGraduationCap size={20} className="text-emerald-400" />,
+    title: "Open Source",
+    desc: "15+ personal and collaborative projects pushed to GitHub and available publicly.",
+  },
+];
+
+const About = () => {
   const ref = useRef(null);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setInView(true);
-          if (options.triggerOnce) {
-            observer.unobserve(entry.target);
-          }
-        }
-      },
-      { threshold: options.threshold || 0.1 },
-    );
-
-    if (ref.current) {
-      observer.observe(ref.current);
-    }
-
-    return () => {
-      if (ref.current) {
-        observer.unobserve(ref.current);
-      }
-    };
-  }, [options.triggerOnce, options.threshold]);
-
-  return { ref, inView };
-}
-
-export default function About() {
-  const { ref, inView } = useInView({
-    triggerOnce: true,
-    threshold: 0.1,
-  });
+  const inView = useInView(ref, { once: true, margin: "-80px" });
 
   return (
-    <section id="about" ref={ref} className="py-20 bg-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="about" className="py-32 px-6 relative" ref={ref}>
+      {/* BG ACCENT */}
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-violet-600/5 rounded-full blur-3xl pointer-events-none" />
+
+      <div className="max-w-6xl mx-auto relative z-10">
+        {/* HEADER */}
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
-          transition={{ duration: 0.8 }}
+          initial="hidden"
+          animate={inView ? "visible" : "hidden"}
+          variants={stagger}
+          className="mb-20 text-center"
         >
-          <h2 className="text-4xl md:text-5xl font-display font-bold text-gray-900 mb-12">
-            About Me
-          </h2>
+          <motion.p variants={fadeUp} className="section-label mb-3">
+            01 / About Me
+          </motion.p>
+          <motion.h2 variants={fadeUp} className="text-4xl md:text-5xl font-extrabold">
+            Who I <span className="gradient-text">Am</span>
+          </motion.h2>
         </motion.div>
 
-        <div className="grid md:grid-cols-2 gap-12 items-center">
-          {/* Text Content */}
+        {/* LAYOUT */}
+        <div className="grid lg:grid-cols-2 gap-16 items-start">
+          {/* LEFT — BIO */}
           <motion.div
-            initial={{ opacity: 0, x: -50 }}
-            animate={inView ? { opacity: 1, x: 0 } : { opacity: 0, x: -50 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
+            initial="hidden"
+            animate={inView ? "visible" : "hidden"}
+            variants={stagger}
           >
-            <p className="text-lg text-gray-700 mb-6 leading-relaxed">
-              I'm a passionate full-stack developer with expertise in Java,
-              Python, and modern web technologies. With a strong foundation in
-              data structures and algorithms, I build efficient, scalable
-              solutions that solve real-world problems.
-            </p>
-            <p className="text-lg text-gray-700 mb-6 leading-relaxed">
-              My journey into development started with a curiosity about how
-              systems work. Today, I enjoy collaborating with teams to deliver
-              impactful products, whether it's backend systems, full-stack
-              applications, or AI-powered tools.
-            </p>
-            <p className="text-lg text-gray-700 mb-6 leading-relaxed">
-              Currently, I'm exploring machine learning applications and
-              cloud-native architectures. When I'm not coding, you'll find me
-              diving into open-source projects or learning cutting-edge
-              technologies.
-            </p>
+            <motion.div
+              variants={fadeUp}
+              className="relative rounded-3xl overflow-hidden mb-8"
+            >
+              {/* AVATAR PLACEHOLDER */}
+              <div className="h-64 w-full bg-gradient-to-br from-violet-900/60 via-[#0d0d1a] to-cyan-900/40 flex items-center justify-center rounded-3xl border border-white/5">
+                <div className="text-center">
+                  <div className="w-24 h-24 rounded-full bg-gradient-to-br from-violet-500 to-cyan-400 mx-auto mb-4 flex items-center justify-center text-4xl font-black text-white shadow-2xl shadow-violet-500/40">
+                    P
+                  </div>
+                  <p className="text-white/50 text-sm font-mono">Guravani Prasanna Lakshmi</p>
+                  <p className="text-violet-400 text-xs font-mono mt-1">Full Stack Developer</p>
+                </div>
+              </div>
+            </motion.div>
 
-            {/* Quick Stats */}
-            <div className="grid grid-cols-3 gap-8 mt-8">
-              <div>
-                <h3 className="text-3xl font-display font-bold text-blue-600">
-                  3+
-                </h3>
-                <p className="text-gray-600">Years of Experience</p>
-              </div>
-              <div>
-                <h3 className="text-3xl font-display font-bold text-blue-600">
-                  15+
-                </h3>
-                <p className="text-gray-600">Projects Completed</p>
-              </div>
-              <div>
-                <h3 className="text-3xl font-display font-bold text-blue-600">
-                  5
-                </h3>
-                <p className="text-gray-600">Languages & Tools</p>
-              </div>
-            </div>
+            <motion.p variants={fadeUp} className="text-white/60 text-lg leading-[1.9] mb-6">
+              I'm a passionate <span className="text-white font-medium">Full Stack Developer</span> focused
+              on building scalable, efficient, and impactful applications. I specialize in{" "}
+              <span className="text-violet-300">Java backend development</span>, MERN stack applications,
+              REST APIs, and problem-solving with data structures & algorithms.
+            </motion.p>
+
+            <motion.p variants={fadeUp} className="text-white/50 text-lg leading-[1.9] mb-8">
+              Currently exploring the intersection of{" "}
+              <span className="text-cyan-300">AI & modern web experiences</span> — building tools with
+              local LLMs, Spring Boot microservices, and React frontends that truly delight users.
+            </motion.p>
+
+            <motion.div variants={fadeUp} className="flex flex-wrap gap-3">
+              <a href="#contact" className="btn-primary text-sm py-2.5 px-6">
+                Get In Touch
+              </a>
+              <a href="https://github.com/guravani-prasanna" target="_blank" rel="noreferrer" className="btn-outline text-sm py-2.5 px-6">
+                View GitHub
+              </a>
+            </motion.div>
           </motion.div>
 
-          {/* Avatar Area */}
+          {/* RIGHT — HIGHLIGHT CARDS */}
           <motion.div
-            initial={{ opacity: 0, x: 50 }}
-            animate={inView ? { opacity: 1, x: 0 } : { opacity: 0, x: 50 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-            className="flex justify-center"
+            initial="hidden"
+            animate={inView ? "visible" : "hidden"}
+            variants={stagger}
+            className="grid grid-cols-1 sm:grid-cols-2 gap-4"
           >
-            <div className="relative w-64 h-64 md:w-80 md:h-80">
-              <div className="absolute inset-0 bg-gradient-to-br from-blue-400 to-purple-500 rounded-2xl opacity-20 blur-xl"></div>
-              <div className="relative bg-gradient-to-br from-blue-100 to-purple-100 rounded-2xl h-full flex items-center justify-center text-7xl shadow-lg">
-                👨‍💻
-              </div>
-            </div>
+            {highlights.map((h, i) => (
+              <motion.div
+                key={i}
+                variants={fadeUp}
+                className="glass glass-hover rounded-2xl p-6"
+              >
+                <div className="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center mb-4">
+                  {h.icon}
+                </div>
+                <h3 className="font-semibold text-white mb-2">{h.title}</h3>
+                <p className="text-white/45 text-sm leading-relaxed">{h.desc}</p>
+              </motion.div>
+            ))}
+
+            {/* QUOTE CARD */}
+            <motion.div
+              variants={fadeUp}
+              className="col-span-full glass rounded-2xl p-6 border-l-2 border-violet-500/60"
+            >
+              <p className="text-white/60 italic leading-relaxed text-sm">
+                "I believe great software is built at the intersection of clean architecture, user empathy,
+                and a relentless obsession with learning new things."
+              </p>
+              <p className="text-violet-400 font-mono text-xs mt-3">— Prasanna Lakshmi</p>
+            </motion.div>
           </motion.div>
         </div>
       </div>
     </section>
   );
-}
+};
+
+export default About;

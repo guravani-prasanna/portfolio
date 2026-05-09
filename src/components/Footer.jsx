@@ -1,89 +1,76 @@
-import { motion } from "framer-motion";
+import { FaGithub, FaLinkedin, FaEnvelope, FaHeart } from "react-icons/fa";
 
-export default function Footer() {
-  const currentYear = new Date().getFullYear();
+const Footer = () => {
+  const year = new Date().getFullYear();
 
   return (
-    <footer className="bg-gray-900 text-gray-300 py-8">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col md:flex-row justify-between items-center">
-          {/* Left Section */}
-          <motion.div
-            className="mb-6 md:mb-0 text-center md:text-left"
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            transition={{ duration: 0.5 }}
-          >
-            <p className="text-sm">
-              © {currentYear} Prasanna Guravani. All rights reserved.
+    <footer className="border-t border-white/5 py-12 px-6 relative">
+      <div className="max-w-6xl mx-auto">
+        <div className="flex flex-col md:flex-row items-center justify-between gap-6">
+          {/* LOGO + TAGLINE */}
+          <div className="flex flex-col items-center md:items-start gap-1">
+            <a href="#" className="font-mono text-sm font-medium text-white flex items-center gap-2">
+              <span className="w-6 h-6 rounded-md bg-gradient-to-br from-violet-500 to-cyan-400 flex items-center justify-center text-xs font-bold">P</span>
+              <span className="text-white/60">prasanna<span className="text-violet-400">.dev</span></span>
+            </a>
+            <p className="text-white/30 text-xs font-mono mt-1">
+              Building the web, one commit at a time.
             </p>
-            <p className="text-xs text-gray-500 mt-1">
-              Built with React, Tailwind CSS, and Framer Motion
-            </p>
-          </motion.div>
+          </div>
 
-          {/* Right Section - Social Links */}
-          <motion.div
-            className="flex gap-6"
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            transition={{ duration: 0.5, delay: 0.2 }}
-          >
-            <motion.a
+          {/* NAV LINKS */}
+          <nav className="flex gap-6 text-sm text-white/40">
+            {["About", "Skills", "Projects", "Contact"].map((l) => (
+              <a
+                key={l}
+                href={`#${l.toLowerCase()}`}
+                className="hover:text-white transition"
+              >
+                {l}
+              </a>
+            ))}
+          </nav>
+
+          {/* SOCIAL */}
+          <div className="flex items-center gap-3">
+            <a
               href="https://github.com/guravani-prasanna"
               target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-white transition-colors"
-              whileHover={{ scale: 1.1 }}
-              whileTap={{ scale: 0.95 }}
+              rel="noreferrer"
+              aria-label="GitHub"
+              className="w-9 h-9 rounded-lg glass flex items-center justify-center text-white/40 hover:text-white hover:bg-white/10 transition"
             >
-              GitHub
-            </motion.a>
-            <motion.a
-              href="https://www.linkedin.com/in/prasanna-guravani"
+              <FaGithub size={16} />
+            </a>
+            <a
+              href="https://www.linkedin.com/in/guravani-prasanna-lakshmi-251308288/"
               target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-white transition-colors"
-              whileHover={{ scale: 1.1 }}
-              whileTap={{ scale: 0.95 }}
+              rel="noreferrer"
+              aria-label="LinkedIn"
+              className="w-9 h-9 rounded-lg glass flex items-center justify-center text-white/40 hover:text-cyan-400 transition"
             >
-              LinkedIn
-            </motion.a>
-            <motion.a
+              <FaLinkedin size={16} />
+            </a>
+            <a
               href="mailto:guravani.prasanna@gmail.com"
-              className="hover:text-white transition-colors"
-              whileHover={{ scale: 1.1 }}
-              whileTap={{ scale: 0.95 }}
+              aria-label="Email"
+              className="w-9 h-9 rounded-lg glass flex items-center justify-center text-white/40 hover:text-violet-400 transition"
             >
-              Email
-            </motion.a>
-          </motion.div>
+              <FaEnvelope size={15} />
+            </a>
+          </div>
         </div>
 
-        {/* Back to Top Button */}
-        <motion.a
-          href="#hero"
-          className="mt-8 flex justify-center"
-          whileHover={{ scale: 1.1 }}
-          whileTap={{ scale: 0.95 }}
-        >
-          <div className="p-3 bg-gray-800 rounded-full hover:bg-gray-700 transition-colors cursor-pointer">
-            <svg
-              className="w-5 h-5"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M5 10l7-7m0 0l7 7m-7-7v18"
-              />
-            </svg>
-          </div>
-        </motion.a>
+        {/* BOTTOM BAR */}
+        <div className="mt-8 pt-6 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-white/25 font-mono">
+          <p>© {year} Guravani Prasanna Lakshmi. All rights reserved.</p>
+          <p className="flex items-center gap-1.5">
+            Made with <FaHeart className="text-rose-400 text-xs" /> using React + Tailwind
+          </p>
+        </div>
       </div>
     </footer>
   );
-}
+};
+
+export default Footer;

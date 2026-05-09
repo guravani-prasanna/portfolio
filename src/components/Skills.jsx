@@ -1,172 +1,185 @@
-import { motion } from "framer-motion";
-import { useEffect, useRef, useState } from "react";
+import { motion, useInView } from "framer-motion";
+import { useRef } from "react";
+import {
+  SiPython, SiJavascript, SiTypescript,
+  SiReact, SiNodedotjs, SiSpring, SiHtml5, SiCss,
+  SiMongodb, SiPostgresql, SiMysql,
+  SiDocker, SiGit, SiPostman,
+  SiTailwindcss,
+} from "react-icons/si";
 
-function useInView(options = {}) {
-  const [inView, setInView] = useState(false);
-  const ref = useRef(null);
+const categories = [
+  {
+    label: "Languages",
+    color: "violet",
+    skills: [
+      { name: "Java", icon: <span className="font-mono text-xs font-bold text-orange-400">☕</span>, level: 90 },
+      { name: "Python", icon: <SiPython />, level: 78 },
+      { name: "JavaScript", icon: <SiJavascript />, level: 82 },
+      { name: "TypeScript", icon: <SiTypescript />, level: 65 },
+      { name: "HTML5", icon: <SiHtml5 />, level: 92 },
+      { name: "CSS3", icon: <SiCss />, level: 85 },
+    ],
+  },
+  {
+    label: "Frameworks & Libraries",
+    color: "cyan",
+    skills: [
+      { name: "React", icon: <SiReact />, level: 80 },
+      { name: "Spring Boot", icon: <SiSpring />, level: 85 },
+      { name: "Node.js", icon: <SiNodedotjs />, level: 72 },
+      { name: "Tailwind CSS", icon: <SiTailwindcss />, level: 88 },
+    ],
+  },
+  {
+    label: "Databases",
+    color: "emerald",
+    skills: [
+      { name: "MongoDB", icon: <SiMongodb />, level: 78 },
+      { name: "PostgreSQL", icon: <SiPostgresql />, level: 74 },
+      { name: "MySQL", icon: <SiMysql />, level: 80 },
+    ],
+  },
+  {
+    label: "Tools & DevOps",
+    color: "amber",
+    skills: [
+      { name: "Git", icon: <SiGit />, level: 88 },
+      { name: "Docker", icon: <SiDocker />, level: 65 },
+      { name: "Postman", icon: <SiPostman />, level: 85 },
+      { name: "Linux", icon: <span className="text-xs">🐧</span>, level: 70 },
+    ],
+  },
+];
 
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setInView(true);
-          if (options.triggerOnce) {
-            observer.unobserve(entry.target);
-          }
-        }
-      },
-      { threshold: options.threshold || 0.1 },
-    );
+const colorMap = {
+  violet: {
+    bar: "from-violet-500 to-purple-400",
+    border: "border-violet-500/20",
+    label: "text-violet-400",
+    dot: "bg-violet-400",
+  },
+  cyan: {
+    bar: "from-cyan-500 to-sky-400",
+    border: "border-cyan-500/20",
+    label: "text-cyan-400",
+    dot: "bg-cyan-400",
+  },
+  emerald: {
+    bar: "from-emerald-500 to-teal-400",
+    border: "border-emerald-500/20",
+    label: "text-emerald-400",
+    dot: "bg-emerald-400",
+  },
+  amber: {
+    bar: "from-amber-500 to-orange-400",
+    border: "border-amber-500/20",
+    label: "text-amber-400",
+    dot: "bg-amber-400",
+  },
+};
 
-    if (ref.current) {
-      observer.observe(ref.current);
-    }
+const containerVariants = {
+  hidden: {},
+  visible: { transition: { staggerChildren: 0.12 } },
+};
 
-    return () => {
-      if (ref.current) {
-        observer.unobserve(ref.current);
-      }
-    };
-  }, [options.triggerOnce, options.threshold]);
+const fadeUp = {
+  hidden: { opacity: 0, y: 30 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } },
+};
 
-  return { ref, inView };
+function SkillBar({ skill, barClass, inView }) {
+  return (
+    <div className="mb-3">
+      <div className="flex justify-between items-center mb-1">
+        <div className="flex items-center gap-2 text-sm text-white/70">
+          <span className="text-base">{skill.icon}</span>
+          <span>{skill.name}</span>
+        </div>
+        <span className="text-xs font-mono text-white/30">{skill.level}%</span>
+      </div>
+      <div className="h-1 bg-white/5 rounded-full overflow-hidden">
+        <motion.div
+          initial={{ width: 0 }}
+          animate={{ width: inView ? `${skill.level}%` : 0 }}
+          transition={{ duration: 1.2, ease: "easeOut", delay: 0.3 }}
+          className={`h-full rounded-full bg-gradient-to-r ${barClass}`}
+        />
+      </div>
+    </div>
+  );
 }
 
-export default function Skills() {
-  const { ref, inView } = useInView({
-    triggerOnce: true,
-    threshold: 0.1,
-  });
-
-  const skillCategories = [
-    {
-      category: "Languages",
-      skills: ["Java", "Python", "C", "JavaScript"],
-    },
-    {
-      category: "Backend",
-      skills: ["Spring Boot", "SQL", "REST APIs", "Databases"],
-    },
-    {
-      category: "Frontend",
-      skills: ["React", "Tailwind CSS", "Responsive Design"],
-    },
-    {
-      category: "Specializations",
-      skills: ["Data Structures", "DSA", "Full Stack", "Problem Solving"],
-    },
-  ];
-
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.1,
-        delayChildren: 0.3,
-      },
-    },
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: 0.5 },
-    },
-  };
+const Skills = () => {
+  const ref = useRef(null);
+  const inView = useInView(ref, { once: true, margin: "-100px" });
 
   return (
-    <section id="skills" ref={ref} className="py-20 bg-gray-50">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
-          transition={{ duration: 0.8 }}
-        >
-          <h2 className="text-4xl md:text-5xl font-display font-bold text-gray-900 mb-4">
-            Skills & Expertise
-          </h2>
-          <p className="text-lg text-gray-600 mb-12 max-w-2xl">
-            A comprehensive toolkit of languages, frameworks, and
-            specializations I've developed through continuous learning and
-            practical application.
-          </p>
-        </motion.div>
+    <section id="skills" className="py-32 px-6 relative" ref={ref}>
+      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-violet-950/10 to-transparent pointer-events-none" />
 
+      <div className="max-w-6xl mx-auto relative z-10">
+        {/* HEADER */}
         <motion.div
-          className="grid md:grid-cols-2 lg:grid-cols-4 gap-6"
-          variants={containerVariants}
           initial="hidden"
           animate={inView ? "visible" : "hidden"}
+          variants={containerVariants}
+          className="mb-20 text-center"
         >
-          {skillCategories.map((category, idx) => (
-            <motion.div
-              key={idx}
-              variants={itemVariants}
-              className="bg-white rounded-xl p-6 shadow-lg hover:shadow-xl transition-shadow"
-              whileHover={{ y: -5 }}
-            >
-              <h3 className="text-xl font-display font-bold text-gray-900 mb-4">
-                {category.category}
-              </h3>
-              <div className="flex flex-wrap gap-2">
-                {category.skills.map((skill, skillIdx) => (
-                  <motion.span
-                    key={skillIdx}
-                    className="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-sm font-medium"
-                    initial={{ scale: 0 }}
-                    animate={inView ? { scale: 1 } : { scale: 0 }}
-                    transition={{ delay: 0.1 * skillIdx }}
-                  >
-                    {skill}
-                  </motion.span>
-                ))}
-              </div>
-            </motion.div>
-          ))}
+          <motion.p variants={fadeUp} className="section-label mb-3">02 / Skills</motion.p>
+          <motion.h2 variants={fadeUp} className="text-4xl md:text-5xl font-extrabold">
+            My <span className="gradient-text">Expertise</span>
+          </motion.h2>
+          <motion.p variants={fadeUp} className="text-white/40 mt-4 max-w-lg mx-auto">
+            Technologies and tools I work with to bring ideas to life.
+          </motion.p>
         </motion.div>
 
-        {/* Proficiency Bars */}
+        {/* GRID */}
         <motion.div
-          className="mt-16"
-          initial={{ opacity: 0 }}
-          animate={inView ? { opacity: 1 } : { opacity: 0 }}
-          transition={{ delay: 0.5 }}
+          initial="hidden"
+          animate={inView ? "visible" : "hidden"}
+          variants={containerVariants}
+          className="grid md:grid-cols-2 gap-6"
         >
-          <h3 className="text-2xl font-display font-bold text-gray-900 mb-8">
-            Core Proficiencies
-          </h3>
-          <div className="space-y-6">
-            {[
-              { name: "Java", level: 95 },
-              { name: "Python", level: 85 },
-              { name: "Data Structures & Algorithms", level: 90 },
-              { name: "Full Stack Development", level: 85 },
-            ].map((skill, idx) => (
-              <div key={idx} className="flex items-center gap-4">
-                <span className="w-32 text-gray-700 font-medium">
-                  {skill.name}
-                </span>
-                <div className="flex-1 bg-gray-200 rounded-full h-3 overflow-hidden">
-                  <motion.div
-                    className="bg-gradient-to-r from-blue-500 to-purple-600 h-full rounded-full"
-                    initial={{ width: 0 }}
-                    animate={
-                      inView ? { width: `${skill.level}%` } : { width: 0 }
-                    }
-                    transition={{ duration: 1, delay: 0.1 * idx }}
-                  ></motion.div>
+          {categories.map((cat) => {
+            const c = colorMap[cat.color];
+            return (
+              <motion.div
+                key={cat.label}
+                variants={fadeUp}
+                className={`glass rounded-2xl p-6 border ${c.border} hover:border-opacity-60 transition-all duration-300`}
+              >
+                <div className="flex items-center gap-2 mb-6">
+                  <span className={`w-2 h-2 rounded-full ${c.dot}`} />
+                  <h3 className={`font-mono font-medium text-sm ${c.label}`}>{cat.label}</h3>
                 </div>
-                <span className="w-12 text-right text-gray-600">
-                  {skill.level}%
-                </span>
-              </div>
+                {cat.skills.map((skill) => (
+                  <SkillBar key={skill.name} skill={skill} barClass={c.bar} inView={inView} />
+                ))}
+              </motion.div>
+            );
+          })}
+        </motion.div>
+
+        {/* BADGE OVERFLOW */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={inView ? { opacity: 1, y: 0 } : {}}
+          transition={{ delay: 0.8, duration: 0.6 }}
+          className="mt-10 glass rounded-2xl p-6"
+        >
+          <p className="text-xs font-mono text-white/30 mb-4 uppercase tracking-widest">Also familiar with</p>
+          <div className="flex flex-wrap gap-3">
+            {["REST APIs", "Microservices", "DSA", "System Design", "Agile", "GitHub Actions", "Ollama", "LangChain", "JWT Auth", "MVC Pattern"].map((s) => (
+              <span key={s} className="skill-badge text-white/50">{s}</span>
             ))}
           </div>
         </motion.div>
       </div>
     </section>
   );
-}
+};
+
+export default Skills;

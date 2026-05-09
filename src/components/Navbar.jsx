@@ -1,99 +1,127 @@
 import { useState, useEffect } from "react";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
+import { FiFileText } from "react-icons/fi";
+import ResumeRequestModal from "./ResumeRequestModal";
 
-export default function Navbar() {
-  const [isOpen, setIsOpen] = useState(false);
-  const [isScrolled, setIsScrolled] = useState(false);
+const links = [
+  { label: "About",    href: "#about"    },
+  { label: "Projects", href: "#projects" },
+  { label: "Contact",  href: "#contact"  },
+];
+
+const Navbar = () => {
+  const [scrolled,   setScrolled]   = useState(false);
+  const [menuOpen,   setMenuOpen]   = useState(false);
+  const [modalOpen,  setModalOpen]  = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 10);
-    };
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+    const onScroll = () => setScrolled(window.scrollY > 30);
+    window.addEventListener("scroll", onScroll);
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const navItems = [
-    { name: "About", href: "#about" },
-    { name: "Skills", href: "#skills" },
-    { name: "Projects", href: "#projects" },
-    { name: "Contact", href: "#contact" },
-  ];
-
   return (
-    <nav
-      className={`sticky top-0 z-50 transition-all duration-300 ${
-        isScrolled ? "bg-white shadow-lg" : "bg-transparent"
-      }`}
-    >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-16">
-          {/* Logo */}
-          <motion.a
-            href="#hero"
-            className="text-2xl font-display font-bold text-gray-900"
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-          >
-            PG
-          </motion.a>
+    <>
+      <motion.header
+        initial={{ y: -60, opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
+        transition={{ duration: 0.6, ease: "easeOut" }}
+        className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
+          scrolled
+            ? "bg-[#06060f]/80 backdrop-blur-xl border-b border-white/5 shadow-lg shadow-black/20"
+            : ""
+        }`}
+      >
+        <nav className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+          {/* LOGO */}
+          <a href="#" className="font-mono text-sm font-medium text-white flex items-center gap-2">
+            <span className="w-7 h-7 rounded-lg bg-gradient-to-br from-violet-500 to-cyan-400 flex items-center justify-center text-xs font-bold">
+              P
+            </span>
+            <span className="text-white/80">
+              prasanna<span className="text-violet-400">.dev</span>
+            </span>
+          </a>
 
-          {/* Desktop Menu */}
-          <div className="hidden md:flex gap-8">
-            {navItems.map((item) => (
-              <motion.a
-                key={item.name}
-                href={item.href}
-                className="text-gray-700 hover:text-blue-600 transition-colors"
-                whileHover={{ scale: 1.05 }}
-              >
-                {item.name}
-              </motion.a>
+          {/* DESKTOP LINKS */}
+          <ul className="hidden md:flex items-center gap-8">
+            {links.map((l) => (
+              <li key={l.label}>
+                <a href={l.href} className="nav-link">{l.label}</a>
+              </li>
             ))}
+          </ul>
+
+          {/* REQUEST RESUME BUTTON (desktop) */}
+          <div className="hidden md:flex items-center gap-4">
+            <button
+              id="navbar-request-resume-btn"
+              onClick={() => setModalOpen(true)}
+              className="btn-outline text-sm py-2 px-5 gap-2 flex items-center"
+              aria-label="Request my resume"
+            >
+              <FiFileText size={14} />
+              Request Resume
+            </button>
           </div>
 
-          {/* Mobile Menu Button */}
+          {/* HAMBURGER */}
           <button
-            className="md:hidden text-gray-900"
-            onClick={() => setIsOpen(!isOpen)}
+            id="hamburger-btn"
+            aria-label="Toggle navigation menu"
+            className="md:hidden w-9 h-9 flex flex-col items-center justify-center gap-1.5"
+            onClick={() => setMenuOpen(!menuOpen)}
           >
-            <svg
-              className="w-6 h-6"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d={isOpen ? "M6 18L18 6M6 6l12 12" : "M4 6h16M4 12h16M4 18h16"}
-              />
-            </svg>
+            <span className={`w-5 h-0.5 bg-white transition-all duration-300 ${menuOpen ? "rotate-45 translate-y-2" : ""}`} />
+            <span className={`w-5 h-0.5 bg-white transition-all duration-300 ${menuOpen ? "opacity-0" : ""}`} />
+            <span className={`w-5 h-0.5 bg-white transition-all duration-300 ${menuOpen ? "-rotate-45 -translate-y-2" : ""}`} />
           </button>
-        </div>
+        </nav>
+      </motion.header>
 
-        {/* Mobile Menu */}
-        {isOpen && (
+      {/* MOBILE MENU */}
+      <AnimatePresence>
+        {menuOpen && (
           <motion.div
-            initial={{ opacity: 0, y: -10 }}
+            initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -10 }}
-            className="md:hidden bg-white border-t border-gray-200 py-4"
+            exit={{ opacity: 0, y: -20 }}
+            transition={{ duration: 0.25 }}
+            className="fixed top-16 inset-x-0 z-40 bg-[#0d0d1a]/95 backdrop-blur-xl border-b border-white/5 md:hidden"
           >
-            {navItems.map((item) => (
-              <a
-                key={item.name}
-                href={item.href}
-                className="block px-4 py-2 text-gray-700 hover:bg-gray-100"
-                onClick={() => setIsOpen(false)}
-              >
-                {item.name}
-              </a>
-            ))}
+            <ul className="flex flex-col py-4 px-6">
+              {links.map((l) => (
+                <li key={l.label}>
+                  <a
+                    href={l.href}
+                    onClick={() => setMenuOpen(false)}
+                    className="block py-4 text-white/70 hover:text-white text-lg font-medium border-b border-white/5 transition"
+                  >
+                    {l.label}
+                  </a>
+                </li>
+              ))}
+              <li className="pt-4">
+                <button
+                  onClick={() => { setMenuOpen(false); setModalOpen(true); }}
+                  className="btn-primary w-full justify-center gap-2"
+                >
+                  <FiFileText size={15} />
+                  Request Resume
+                </button>
+              </li>
+            </ul>
           </motion.div>
         )}
-      </div>
-    </nav>
+      </AnimatePresence>
+
+      {/* RESUME REQUEST MODAL */}
+      <ResumeRequestModal
+        isOpen={modalOpen}
+        onClose={() => setModalOpen(false)}
+      />
+    </>
   );
-}
+};
+
+export default Navbar;
