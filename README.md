@@ -50,7 +50,7 @@ A personal portfolio showcasing projects, skills, and contact information with:
 
 ```bash
 # 1. Clone the repository
-git clone https://github.com/guravani-prasanna/<your-repo>.git
+git clone repo(link)
 
 # 2. Enter the project directory
 cd portfolio
